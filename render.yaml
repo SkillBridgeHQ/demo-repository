@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: skillbridge-api
+    runtime: python
+    branch: main
+    rootDir: backend
+
+    buildCommand: pip install -r requirements.txt
+
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+
+    healthCheckPath: /health
+
+    envVars:
+      - key: APP_ENV
+        value: production
+
+      - key: SEED_ON_STARTUP
+        value: "0"
+
+      - key: APP_BASE_URL
+        value: https://skillbridgehq.in
+
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://skillbridgehq.in,https://www.skillbridgehq.in
+
+      - key: TZ
+        value: Asia/Kolkata
+
+      - key: LOG_LEVEL
+        value: INFO
+
+      - key: ANALYTICS_ENABLED
+        value: "0"
